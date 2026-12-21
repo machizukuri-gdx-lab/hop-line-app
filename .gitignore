@@ -30,3 +30,6 @@ Thumbs.db
 
 # mkcert generated certificates
 *.pem
+
+# Photo backups (functions/scripts/download-photos.js の出力先)
+photos-backup/

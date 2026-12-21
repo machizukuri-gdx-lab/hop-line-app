@@ -328,7 +328,14 @@ node --env-file=../functions/.env setup-richmenu.js
 
 Storage のコストを抑えるため、月に1回手動で写真を削除する。
 
-1. Firebase Storage Console から写真をローカルにバックアップ
+1. 写真をローカルにバックアップ（スポットごとのフォルダに保存される。読み取り専用）
+   ```bash
+   cd functions
+   GOOGLE_APPLICATION_CREDENTIALS=~/keys/<本番のサービスアカウント鍵>.json node scripts/download-photos.js
+   # → functions/photos-backup/hop-line-app/YYYY-MM-DD/<スポット名>_<spotId>/YYYY-MM-DD_HHmmss_<userId>.jpg
+   # オプション: --project hop-line-app-dev（開発）/ --spot <spotId>（1スポットのみ）/ --out <保存先>
+   ```
+   サービスアカウント鍵は Firebase Console → プロジェクトの設定 → サービスアカウント → 「新しい秘密鍵を生成」で発行し、リポジトリの外に置く。
 2. `cleanupPhotos` を実行：
    ```bash
    firebase functions:shell --project default
